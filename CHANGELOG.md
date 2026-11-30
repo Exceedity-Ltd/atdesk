@@ -4,6 +4,69 @@ atdesk puts the Claude Code session already running in VS Code on your phone.
 Versions number the service. The VS Code extension takes a new number only when it
 changes, so its Marketplace copy can be behind.
 
+## 0.3.30
+
+- **The delivery pipeline, on a Mac, if you want it.** atdesk now comes with
+  the pipeline that drives a board on your free Kanban, at kanban.atdesk.io,
+  from Claude Code: refine an idea into a story, start it from the board,
+  deliver it. Its code comes with every install, and nothing of it is set up
+  until you run `atdesk pipeline`, which needs macOS and GitHub's `gh` signed
+  in. That adds a skill in `~/.claude/skills/atdesk-pipeline`, two agents in
+  `~/.claude/agents` (atdesk-poker-voter sizes a story, atdesk-idea-reader
+  reads a card's text) and a checker that runs every 20 seconds. When you
+  agree to start a card on your board, the checker types `pick up` and the
+  card's number into the conversation you attached, once your keyboard and
+  mouse have been still for a minute, within 10 minutes of your agree, or
+  never. It types through VS Code's local debugging port, so without that port
+  nothing is typed. Every approval in that conversation is still yours to
+  give, but a breach of your Kanban could start a card you approved without
+  your agree. `atdesk pipeline --check` says whether it matches the atdesk you
+  run, and `atdesk pipeline --remove` takes it out. The README that comes with
+  atdesk has the setup, in its section "The delivery pipeline (macOS,
+  optional)", and what to delete when you leave.
+- **A card's text is read by an agent that can read only that text.** Anyone
+  on a board can write a card, so add to a board only people you trust.
+  Refining or grooming an idea hands each card's title, labels and description
+  to atdesk-idea-reader, which a guard in its own definition stops from reading
+  any other file, and Claude gets its summary. The summary is still the
+  board's words, and it reaches the conversation that holds your tools: the
+  checks make a hostile idea visible, they do not stop it. The guard is a
+  hook, so a setting that turns hooks off, such as `disableAllHooks`, turns it
+  off too. The text is written to a folder of your checkout that git does not
+  track (`.git/atdesk-idea-reader`, or `.atdesk-idea-reader` in a worktree) and
+  kept at least an hour, until a refine or groom in that checkout after that,
+  which can be days or longer: nothing removes it on a timer, and `atdesk
+  pipeline --remove` leaves the folder. A few commands still show a card's
+  text to Claude, marked as untrusted: `edit`, approving a story again, and
+  card titles in the briefing, start and pickup lines.
+- **A setting that lets the pipeline's agents start without your tap.** With
+  the agent gate on (it comes with the atdesk skills), each of the pipeline's
+  agents waits for your tap. A new setting, `ATDESK_AGENT_GATE_PASS` in the
+  `env` block of `~/.claude/settings.json`, names agent types the gate lets
+  through: `"atdesk-poker-voter, atdesk-idea-reader"` lets the voters and the
+  readers start without one. It is off by default, and it does not apply in a
+  folder that has agent definitions of its own. A setting that is not a comma
+  list of names lets nothing through, and each ask says so.
+- **The privacy notice and the terms say what the pipeline does.** The privacy
+  notice lists what the pipeline keeps on your Mac (each board's token, in
+  `~/.config/atdesk-pipeline`; the card text written for the reader; copies of
+  the test plans a story pins) and how to remove all of it. It also says what
+  a board keeps on your Kanban once you turn its pipeline on: what Claude
+  writes there from your sessions, such as stories, comments and commit
+  subjects, and parts of the sessions' ids. Before, it said nothing of your
+  sessions was on the Kanban. The terms say that the checker typing a start
+  you agreed to is permitted and supported.
+- **Updating:** run `atdesk update 0.3.30` in a terminal, on a Mac and on
+  Windows. On a Mac, the update does not install the pipeline: run `atdesk
+  pipeline` if you want it. Once you are on 0.3.30, each later `atdesk update`
+  on a Mac says whether atdesk-pipeline is installed, and brings it up to date
+  if it is. Going back to an older version leaves the pipeline and its checker
+  running, so run `atdesk pipeline --remove` before you do; if you have
+  already gone back, update to 0.3.30 again and run it there. If you have the
+  atdesk skills installed and are on 0.3.24 or older, run `atdesk skills` once
+  afterwards; from 0.3.25 the update keeps them current. The VS Code extension
+  does not change.
+
 ## 0.3.29
 
 - **The VS Code extension's Stop service row says what your service really
