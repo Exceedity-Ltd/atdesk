@@ -4,6 +4,55 @@ atdesk puts the Claude Code session already running in VS Code on your phone.
 Versions number the service. The VS Code extension takes a new number only when it
 changes, so its Marketplace copy can be behind.
 
+## 0.3.31
+
+- **If you are installing atdesk: Claude Code installed in VS Code and signed
+  in is enough.** The install line and `atdesk setup`, on a Mac and on
+  Windows, now accept a computer where the Claude Code extension is installed
+  in VS Code, before you have sent it a message, and say which version they
+  found. Before, they looked only for the folder Claude Code makes when you
+  send it your first message, so they told someone who had installed it and
+  signed in to open Claude Code once. A computer the old check accepted is
+  still accepted. When neither the extension nor that folder is there, they say
+  to install Claude Code from VS Code's Extensions view and sign in. The
+  installer cannot tell whether you are signed in.
+- **The VS Code extension's "Check this computer" agrees with the installer.**
+  It calls a computer ready when the Claude Code extension is installed in VS
+  Code, whether or not you have sent it a message, and names its version. Its
+  walkthrough and README say "installed in VS Code and signed in". Before, it
+  also wanted that first message, so it called a computer the installer
+  accepts "not ready".
+- **The delivery pipeline's briefing names cards that have waited more than 7
+  days.** If you set up the pipeline (macOS), the briefing's warnings now start
+  with one naming each card that has sat in Done or Staging more than 7 days,
+  oldest first, with a link to your board's Delivery report on your Kanban. It
+  says to ask for `promote` to see what each card waits for.
+- **promote no longer holds a card back for another card's files.** On a board
+  that pushes to main, a merge commit whose message names several cards was
+  used to judge each of them by everything the merge brought, so a card could
+  stay in Done for files only another card's commits changed. Now a file is set
+  aside for a card only when every commit in the merge that changed it names
+  another card that is in Done or Staging and is judged by the same merge.
+  Anything else, including commits that name no card and changes made in the
+  merge itself, still counts. Cards judged by their pull request are unchanged.
+- **The pipeline's runners check works for a repo on a personal account.** It
+  warned on every check and briefing that runners were not checked, a warning
+  you could not clear, because it asked GitHub for runner groups, which a
+  personal account does not have. It now reads the self-hosted runners
+  registered to the repo itself, and for an organisation's repo it reads those
+  beside the organisation's runner groups. If a self-hosted runner registered
+  to the repo is online, the check and the briefing now say it can be reached
+  from the repo. If GitHub will not list the repo's runners to you (it lists
+  them only to an admin of the repo), they say that instead.
+- **Updating:** run `atdesk update 0.3.31` in a terminal, on a Mac and on
+  Windows. On a Mac with the delivery pipeline installed, the update brings it
+  up to date. If you have the atdesk skills installed and are on 0.3.24 or
+  older, run `atdesk skills` once afterwards; from 0.3.25 the update keeps them
+  current. The VS Code extension changes too: a copy installed from the
+  Marketplace updates to 0.3.31 by itself, from 0.3.29, whether or not you have
+  run the update. If atdesk linked the extension for you, reload the VS Code
+  window after the update to load it.
+
 ## 0.3.30
 
 - **The delivery pipeline, on a Mac, if you want it.** atdesk now comes with
